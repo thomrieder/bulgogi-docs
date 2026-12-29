@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components - Bulgogi editor manual</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Components</h1>
+<p class="lead">An entity does nothing by itself. Its components, listed in the inspector, make it visible, solid, animated or burning.</p>
+<div class="beside"><div>
+<h2 id="inspector">The inspector</h2>
+<p>Select an entity to see its name, then its components. Click the title of a component to fold it.</p>
+<ul>
+<li><b>Help:</b> rest the mouse on the name of a field to know what it does.</li>
+<li><b>Numbers:</b> drag left or right, or click to type a value. Angles are in degrees.</li>
+<li><b>Colors:</b> click the square to open the color picker. The fourth value is the opacity.</li>
+<li><b>Images, animations and other files:</b> choose in the list, or drop a file from the Assets panel. <b class="ui">Edit</b> opens it.</li>
+<li><b>Name:</b> scripts find an entity by its name, so give the important ones a clear one.</li>
+</ul>
+<p>Right-click the name of a field to copy its value, paste it, or go back to the default one. Right-click a component to copy all its values to another entity.</p>
+<p>The arrows at the top go back to what was selected before, as <kbd>Alt+Left</kbd> does. The padlock keeps this entity shown while you select others.</p>
+<p>The name of a file is <b>in red</b> when that file is missing or of the wrong kind. Rest the mouse on it to know why.</p>
+</div><figure style="--w: 320px">
+  <a href="images/inspector.png"><img src="images/inspector.png" width="500" height="1091" alt="The inspector showing the player: its name, its prefab, and the transform and sprite components"></a>
+</figure></div>
+<div class="beside"><div>
+<h2 id="add">Add or remove a component</h2>
+<p>Press <b class="ui">Add component</b>, under the last component, and type a part of its name. Rest the mouse on one to know what it does. The cross in the title of a component removes it.</p>
+<h2 id="tags">Tags</h2>
+<p>Tags are words that the <a href="reactions.html#rules">rules</a> of your game use, such as <code>flammable</code> or <code>wet</code>. Press <b class="ui">Add a tag</b>, then choose one or type a new one. The cross after a tag removes it.</p>
+</div><figure style="--w: 320px">
+  <a href="images/add_component.png"><img src="images/add_component.png" width="560" height="723" alt="Add component is open: a search field, then the components by category, Drawing, Physics and Logic"></a>
+</figure></div>
+<h2 id="list">What each component does</h2>
+<div class="scroll wide"><table>
+<tr><th>Component</th><th>Gives the entity</th></tr>
+<tr><td><code>transform</code></td><td>A position, a rotation and a size. <code>mirror</code> turns it around, with its children.</td></tr>
+<tr><td><code>sprite</code></td><td>An image, or a plain rectangle if there is no texture.</td></tr>
+<tr><td><code>text</code></td><td><a href="behaviors.html#text">Words</a>, in the world or on the screen.</td></tr>
+<tr><td><code>animator</code></td><td>An <a href="animation.html">animation</a>.</td></tr>
+<tr><td><code>emitter</code></td><td>Particles: fire, smoke, sparks.</td></tr>
+<tr><td><code>parallax</code></td><td>Depth: it moves slower or faster than the rest when the camera moves.</td></tr>
+<tr><td><code>camera</code></td><td>The <a href="behaviors.html#camera">view of the game</a>, which follows it.</td></tr>
+<tr><td><code>body</code></td><td>Physics: it falls, collides and pushes.</td></tr>
+<tr><td><code>character</code></td><td><a href="behaviors.html#character">Walking, running and jumping</a>.</td></tr>
+<tr><td><code>terrain</code></td><td>A ground whose line you draw point by point.</td></tr>
+<tr><td><code>joint</code></td><td>A link to another entity: a hinge, a rope, a slider.</td></tr>
+<tr><td><code>mover</code></td><td><a href="behaviors.html#mover">A way to follow</a>: a platform, a lift, a saw.</td></tr>
+<tr><td><code>spawner</code></td><td><a href="behaviors.html#spawner">Copies of a prefab</a> that keep coming.</td></tr>
+<tr><td><code>lifetime</code></td><td>An end: it disappears after some seconds.</td></tr>
+<tr><td><code>script</code></td><td>A behavior written in Luau.</td></tr>
+</table></div>
+<p>A game written in C++ has its own components. They appear in the same way.</p>
+<h2 id="sprite">Make it look right: sprite</h2>
+<div class="scroll wide"><table>
+<tr><th>Field</th><th>Use it to</th></tr>
+<tr><td><code>texture</code></td><td>Choose the image.</td></tr>
+<tr><td><code>frame</code></td><td>Choose one image of a spritesheet. <b class="ui">Pick</b> shows them all.</td></tr>
+<tr><td><code>tint</code></td><td>Color the image. White leaves it as it is. A lower opacity makes it transparent.</td></tr>
+<tr><td><code>gradient</code>, <code>tint_bottom</code></td><td>Go from <code>tint</code> at the top to <code>tint_bottom</code> at the bottom: a sky without any image.</td></tr>
+<tr><td><code>fill_screen</code></td><td>Cover the whole view, wherever the camera is: a sky, a fog.</td></tr>
+<tr><td><code>layer</code></td><td>Choose what is in front. Higher is in front.</td></tr>
+<tr><td><code>blend</code></td><td>Mix with what is behind: <code>additive</code> for light, <code>multiply</code> for shadows.</td></tr>
+<tr><td><code>origin</code></td><td>Place the pivot, the point it turns around: <code>0.5 0.5</code> is the center, <code>0.5 0</code> the feet.</td></tr>
+<tr><td><code>flip_x</code>, <code>flip_y</code></td><td>Mirror the image.</td></tr>
+<tr><td><code>pickable</code></td><td>Untick it for skies, lights and fog, so that clicks go through.</td></tr>
+</table></div>
+<figure style="max-width: 480px">
+  <a href="images/pick_frame.png"><img src="images/pick_frame.png" width="640" height="510" alt="The twelve frames of a character, shown by the Pick button"></a>
+  <figcaption><b class="ui">Pick</b> shows the frames of the spritesheet.</figcaption>
+</figure>
+<h2 id="body">Make it solid: body</h2>
+<ul>
+<li><b>Ground and walls:</b> untick <code>dynamic</code>. They never move.</li>
+<li><b>Crates and balls:</b> keep <code>dynamic</code>. They fall and can be pushed.</li>
+<li><b>Shape:</b> <code>box</code>, <code>circle</code> for a ball, <code>capsule</code> for a character.</li>
+</ul>
+<p><code>density</code> makes it heavier, <code>friction</code> less slippery, <code>restitution</code> more bouncy. The body follows the image when you resize the entity.</p>
+<p>When the shape is not the whole image, an <b>aqua outline</b> shows it around the selected entity. To see all the shapes of the scene, press <a href="playing.html#physics"><b class="ui">Physics</b></a> at the top right of the viewport.</p>
+<h2 id="parallax">Make it far away: parallax</h2>
+<p>Set <code>factor</code>: <code>0 0</code> stays fixed on the screen, <code>0.3 1</code> moves slowly (distant hills), <code>1.4 1</code> moves fast (branches close to the camera). Put it on a parent to move a whole layer of scenery.</p>
+<p>The viewport shows the effect as you move the view.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

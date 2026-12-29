@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortcuts and problems - Bulgogi editor manual</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Shortcuts and problems</h1>
+<p class="lead">Every key of the editor, and what to do when something does not work.</p>
+<h2 id="shortcuts">Shortcuts</h2>
+<p>Letters are those printed on your keyboard, whatever its layout.</p>
+<h3>Everywhere</h3>
+<div class="scroll wide"><table>
+<tr><th>Key</th><th>Effect</th></tr>
+<tr><td><kbd>Ctrl+P</kbd></td><td>Find anything</td></tr>
+<tr><td><kbd>Ctrl+S</kbd></td><td>Save what you are working on</td></tr>
+<tr><td><kbd>Ctrl+Shift+S</kbd></td><td>Save everything</td></tr>
+<tr><td><kbd>Ctrl+Z</kbd></td><td>Undo</td></tr>
+<tr><td><kbd>Ctrl+Y</kbd> or <kbd>Ctrl+Shift+Z</kbd></td><td>Redo</td></tr>
+<tr><td><kbd>Ctrl+C</kbd> <kbd>Ctrl+X</kbd> <kbd>Ctrl+V</kbd></td><td>Copy, cut, paste</td></tr>
+<tr><td><kbd>Ctrl+D</kbd></td><td>Duplicate</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Delete the selection</td></tr>
+<tr><td><kbd>Alt+Left</kbd> <kbd>Alt+Right</kbd></td><td>Go back to what was selected before, and forward again</td></tr>
+<tr><td><kbd>F5</kbd></td><td>Play, stop</td></tr>
+<tr><td><kbd>Ctrl+F5</kbd></td><td>Run the game in its own window</td></tr>
+<tr><td><kbd>Ctrl+B</kbd></td><td>Build (games with C++)</td></tr>
+</table></div>
+<p>In the panels that edit a file, such as Texture, Animation or Rules, save and undo work on that file, not on the scene.</p>
+<h3>Viewport</h3>
+<div class="scroll wide"><table>
+<tr><th>Key or mouse</th><th>Effect</th></tr>
+<tr><td>Wheel</td><td>Zoom</td></tr>
+<tr><td>Right or middle drag</td><td>Move the view</td></tr>
+<tr><td><kbd>F</kbd></td><td>Center on the selection</td></tr>
+<tr><td><kbd>Home</kbd></td><td>Show the whole scene</td></tr>
+<tr><td><kbd>Ctrl</kbd> + click</td><td>Add to the selection, or take out of it</td></tr>
+<tr><td><kbd>Alt</kbd> + click</td><td>Select what is behind</td></tr>
+<tr><td>Double-click</td><td>Select a part. <kbd>Escape</kbd> goes back to the whole.</td></tr>
+<tr><td><kbd>Alt</kbd> + drag</td><td>Drag a copy</td></tr>
+<tr><td>Arrows, <kbd>Shift</kbd> + arrows</td><td>Move by one unit, by one step of the grid</td></tr>
+<tr><td><kbd>End</kbd></td><td>Put on the ground</td></tr>
+<tr><td><kbd>Shift</kbd> while dragging</td><td>Move on a line, keep the proportions, turn by 15 degrees</td></tr>
+<tr><td><kbd>Alt</kbd> while resizing</td><td>Resize around the center</td></tr>
+<tr><td><kbd>Ctrl</kbd> while dragging</td><td>Use the grid if the magnet is off, ignore it if it is on</td></tr>
+</table></div>
+<p>See also the keys of the <a href="assets.html#paint">Texture panel</a> and of the <a href="animation.html#anything">timeline</a>.</p>
+<h2 id="log">Read the log first</h2>
+<figure>
+  <a href="images/log.png"><img src="images/log.png" width="1400" height="383" alt="The Log panel with script errors in red, each naming a file and a line"></a>
+  <figcaption>An error in a script: file <code>scripts/main.luau</code>, line 16.</figcaption>
+</figure>
+<p>When something does not work, open the <b class="ui">Log</b> panel. Errors are in red. If one names a file and a line, click it to open VS Code there. The list at the top can show only the errors, and the field beside it filters the messages.</p>
+<h2 id="problems">Common problems</h2>
+<h3>I changed one object and they all changed</h3>
+<p>They are instances of a prefab. Undo, right-click the name of the value, choose <b class="ui">Only here</b>, and change it again. See <a href="prefabs.html#one">Change only one copy</a>.</p>
+<h3>My changes disappeared when I stopped the game</h3>
+<p>Changes made while playing are discarded, unless you choose <a href="playing.html#play"><b class="ui">Keep after Stop</b></a>.</p>
+<h3>My entity is invisible</h3>
+<ul>
+<li>Double-click it in the Explorer to center the view on it.</li>
+<li>Look at its eye in the Explorer: it may be hidden.</li>
+<li>Check that <code>size</code> is not 0 and that the opacity of <code>tint</code> is not 0.</li>
+<li>Give it a higher <code>layer</code>: it may be behind something.</li>
+</ul>
+<h3>I cannot click an entity in the viewport</h3>
+<p>Something is in front of it, often a sky or a light. Press <kbd>Alt</kbd> and click again to reach it. To be rid of the one in front, lock it in the Explorer. If your entity has a closed padlock, click it.</p>
+<h3>A panel has disappeared</h3>
+<p>Open it in the <b class="ui">View</b> menu, or choose <b class="ui">View > Reset layout</b>.</p>
+<h3>Run game does not show my last changes</h3>
+<p>The game reads the saved files. Press <kbd>Ctrl+Shift+S</kbd> first.</p>
+<h3>My character falls over</h3>
+<p>Give it a <a href="behaviors.html#character"><code>character</code></a>, which always stays upright. If a script moves it, tick <code>fixed_rotation</code> in its <code>body</code>.</p>
+<h3>My reaction or my rule does nothing</h3>
+<p>Play, select the entity and read what is written under the reaction: which condition stopped it, or that its event has not come. For a rule, check that the entity has the tag. See <a href="reactions.html#events">When nothing happens</a>.</p>
+<h3>My animation does not play in the game</h3>
+<ul>
+<li>The entity needs an <code>animator</code> whose <code>asset</code> is your animation.</li>
+<li>In the Animation panel, look for lines in gold, then use <b class="ui">Try it</b> to check the conditions.</li>
+<li>If it works there and not in the game, nothing sets the values that it waits for. Choose a value of the entity in <b class="ui">Value from</b>, or set it in a script.</li>
+</ul>
+<h3>The editor stopped before I saved</h3>
+<p>Open the project again. The <b class="ui">Unsaved work</b> window lists what it kept, which is at most about a minute old: <b class="ui">Restore</b> opens it as it was, still to be saved. You find it later in <b class="ui">File > Unsaved work...</b>.</p>
+<h3>It says "changed on disk"</h3>
+<p>Another program, such as git, changed a file that you were editing too. When you save, choose <b class="ui">Keep mine</b> or <b class="ui">Take the file</b>. <b class="ui">Differences</b> shows both side by side.</p>
+<h3>The project does not open</h3>
+<p>The <b class="ui">Open a project</b> screen shows the reason. If the game was made with an older version of the engine, the editor offers to upgrade it, and copies the files it changes to <code>.bulgogi/backups</code> first. A game made with a newer version needs a newer editor.</p>
+<h2 id="limits">What the editor cannot do yet</h2>
+<ul>
+<li>Resize several entities at once with the mouse. Type their size in the inspector instead.</li>
+<li>Rename or delete a whole folder of assets.</li>
+<li>Export a game that has C++ code from the menu.</li>
+</ul>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

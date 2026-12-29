@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The editor window - Bulgogi editor manual</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>The editor window</h1>
+<p class="lead">The scene is in the middle. What it contains is on the left, the details of what you select are on the right.</p>
+<figure>
+  <a href="images/overview.png"><img src="images/overview.png" width="1600" height="917" alt="The whole editor window"></a>
+</figure>
+<h2 id="panels">Panels</h2>
+<div class="scroll wide"><table>
+<tr><th>Panel</th><th>What you do there</th></tr>
+<tr><td>Explorer</td><td>Find, select, group and order the entities of the scene.</td></tr>
+<tr><td>Assets</td><td>Browse the files of your game: images, animations, prefabs, scenes, scripts. Import and create them.</td></tr>
+<tr><td>Viewport</td><td>See the scene, place entities, and play the game.</td></tr>
+<tr><td>Texture</td><td>Paint images and cut them into frames.</td></tr>
+<tr><td>Inspector</td><td>Change the selected entity: its name, its components, its reactions.</td></tr>
+<tr><td>Animation</td><td>Make animations and choose when each one plays.</td></tr>
+<tr><td>Music</td><td>Set the tempo, the loops and the events of a music, on its waveform.</td></tr>
+<tr><td>Now playing</td><td>Follow the music while the game plays.</td></tr>
+<tr><td>Input</td><td>Choose the keys and the gamepad buttons of the player.</td></tr>
+<tr><td>Rules</td><td>Say how things react to each other.</td></tr>
+<tr><td>Events</td><td>See what happens in the game, who sends it and who listens.</td></tr>
+<tr><td>History</td><td>Go back to any earlier state of the scene.</td></tr>
+<tr><td>Log</td><td>Read the messages of the editor and of the game. Errors are in red, warnings in gold.</td></tr>
+<tr><td>Stats</td><td>See how fast the game runs and how many entities it has.</td></tr>
+</table></div>
+<p>Two more open when you need them: <b class="ui">File > Project settings...</b> (name, icon, window, first scene) and <b class="ui">Tools > Check the project</b>.</p>
+<h2 id="top">The top bar</h2>
+<figure style="max-width: 380px">
+  <a href="images/playbar.png"><img src="images/playbar.png" width="500" height="76" alt="Play, Pause, Stop and Run game buttons"></a>
+  <figcaption>Play, Pause, Stop and Run game.</figcaption>
+</figure>
+<p>On its right are the name of the game and of the scene, the number of frames per second and the version of the editor. A <code>*</code> next to the scene means that you have unsaved changes. Drag an empty part of the bar to move the window.</p>
+<h2 id="toolbar">The buttons above the scene</h2>
+<figure>
+  <a href="images/toolbar.png"><img src="images/toolbar.png" width="1400" height="57" alt="The buttons above the scene, from undo to the grid step"></a>
+</figure>
+<p>From left to right: undo and redo; new entity, new from a prefab, create a prefab; duplicate, cut, copy, paste, delete; put on the ground, along the slope; the six ways to align and the two to distribute; the magnet and the step of its grid. They are explained in <a href="scenes.html#place">Building a scene</a>.</p>
+<p>Rest the mouse on any button to see its name and its shortcut.</p>
+<h2 id="find">Find anything</h2>
+<p>Press <kbd>Ctrl+P</kbd> and type a part of a name: a scene, an image, an entity, a command of the menus. <kbd>Enter</kbd> opens it, selects it or runs it.</p>
+<figure>
+  <a href="images/find.png"><img src="images/find.png" width="1000" height="687" alt="The Find anything window with cra typed: it lists the crates of the scene, the image, the prefab and some commands"></a>
+  <figcaption>A few letters are enough. Start with <code>@</code> for the entities only, with <code>&gt;</code> for the commands only.</figcaption>
+</figure>
+<h2 id="layout">Arrange the panels</h2>
+<ul>
+<li>Drag the border between two panels to resize them.</li>
+<li>Drag a tab to move its panel: next to another one, or onto its tabs to share the same space. A frame shows where it will go.</li>
+<li>Drag it <b>outside</b> the editor to give it a window of its own, on another screen for example. Hold <kbd>Shift</kbd> to drop it without attaching it.</li>
+<li>The cross of a tab closes the panel. The <b class="ui">View</b> menu brings it back.</li>
+</ul>
+<p>The editor remembers your layout. <b class="ui">View > Reset layout</b> gives you the original one back.</p>
+<h2 id="navigate">Move around the scene</h2>
+<div class="scroll wide"><table>
+<tr><th>In the viewport</th><th>Effect</th></tr>
+<tr><td>Mouse wheel</td><td>Zoom in and out, around the mouse</td></tr>
+<tr><td>Drag with the right or middle button</td><td>Move the view</td></tr>
+<tr><td><kbd>F</kbd></td><td>Center the view on the selection</td></tr>
+<tr><td><kbd>Home</kbd></td><td>Show the whole scene</td></tr>
+</table></div>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

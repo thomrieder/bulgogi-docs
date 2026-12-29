@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assets and images - Bulgogi editor manual</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Assets and images</h1>
+<p class="lead">Assets are the files of your game. Bring images in, paint them, cut them into frames, and put them in the scene.</p>
+<h2 id="panel">The Assets panel</h2>
+<div class="beside"><div>
+<p>It shows the <code>assets</code> folder of your project. Type a part of a name at the top to find a file. Rest the mouse on an image to see it larger.</p>
+<div class="scroll wide"><table>
+<tr><th>Double-click</th><th>What happens</th></tr>
+<tr><td>A scene</td><td>It opens</td></tr>
+<tr><td>A prefab</td><td>It opens alone</td></tr>
+<tr><td>An image</td><td>It opens in the Texture panel</td></tr>
+<tr><td>An animation</td><td>It opens in the Animation panel</td></tr>
+<tr><td>A sound or a music</td><td>It opens in the Music panel</td></tr>
+<tr><td>Rules</td><td>They open in the Rules panel</td></tr>
+<tr><td>A script</td><td>It opens in VS Code</td></tr>
+</table></div>
+<p><b class="ui">New...</b> makes a texture, an animation, a script, rules or input actions.</p>
+<p>The editor adds a small <code>.meta</code> file next to each asset. Keep it, and commit it with the asset if you use git.</p>
+</div><figure style="--w: 420px">
+  <a href="images/assets.png"><img src="images/assets.png" width="760" height="663" alt="The Assets panel with hero typed in the search field and the mouse on hero.png: a larger preview, its size and its 12 frames"></a>
+</figure></div>
+<h2 id="import">Import files</h2>
+<p><b>Drop them from the Windows file explorer onto the editor</b>, one or many, folders included. A window shows what each file is and where it goes: images in <code>textures</code>, sounds in <code>sounds</code>. Check it, then confirm. Files that already exist are in gold.</p>
+<h3>The images of an animation</h3>
+<ol>
+<li>Press <b class="ui">Import...</b> in the Assets panel, then <b class="ui">Folder of images...</b>.</li>
+<li>Keep <b class="ui">One spritesheet, each image is a frame</b> to get a single file, ready to animate.</li>
+<li>Choose the folder and the name.</li>
+<li>In <b class="ui">Then</b>, choose what to do next: paint it, add it to the scene, or make an animation.</li>
+<li>Press <b class="ui">Import</b>.</li>
+</ol>
+<figure style="max-width: 560px">
+  <a href="images/import.png"><img src="images/import.png" width="800" height="1210" alt="The import window: the images of a running character, shown as one spritesheet, with a folder, a name and what to do next"></a>
+  <figcaption>A folder of six images becomes one spritesheet. If the window goes below the screen, drag it up by its title.</figcaption>
+</figure>
+<p>For one image that already holds several frames, choose <b class="ui">File...</b>, tick <b class="ui">It is a spritesheet: cut it into frames</b> and check the orange grid.</p>
+<p>PNG, JPEG, TGA and BMP images work. Your original files are not changed. If the name is already taken, the button says <b class="ui">Replace</b>: every sprite that uses the old image shows the new one.</p>
+<h2 id="paint">Paint an image</h2>
+<p>Double-click an image to paint it, or choose <b class="ui">New... > New texture...</b> to start one.</p>
+<figure>
+  <a href="images/texture.png"><img src="images/texture.png" width="1400" height="1087" alt="The Texture panel: a pixel-art character, the drawing tools above, the color picker on the right and the frames below"></a>
+  <figcaption>The Texture panel, with a spritesheet open. The strip at the bottom shows its frames.</figcaption>
+</figure>
+<div class="scroll wide"><table>
+<tr><th>Tool</th><th>Key</th><th>Use</th></tr>
+<tr><td>Pencil</td><td><kbd>P</kbd></td><td>Paint. <b class="ui">Size</b> changes its width.</td></tr>
+<tr><td>Eraser</td><td><kbd>E</kbd></td><td>Make transparent</td></tr>
+<tr><td>Fill</td><td><kbd>F</kbd></td><td>Fill an area of one color</td></tr>
+<tr><td>Pick</td><td><kbd>I</kbd></td><td>Take a color from the image. <kbd>Alt</kbd> + click does it with any tool.</td></tr>
+<tr><td>Line, Rectangle, Ellipse</td><td><kbd>L</kbd> <kbd>R</kbd> <kbd>O</kbd></td><td>Drag. <kbd>Shift</kbd> makes straight lines, squares and discs.</td></tr>
+<tr><td>Gradient</td><td><kbd>G</kbd></td><td>Drag from the first color to the last</td></tr>
+</table></div>
+<p><kbd>Ctrl+S</kbd> saves the image, and the scene shows it at once. While you work in this panel, <kbd>Ctrl+Z</kbd> undoes the painting, not the scene.</p>
+<h3>Gradients</h3>
+<figure>
+  <a href="images/gradient.png"><img src="images/gradient.png" width="1400" height="1087" alt="The Gradient tool: an image going from yellow to dark red, and the bar of its colors on the right"></a>
+  <figcaption>Click the color bar to add a color, and drag a handle to move it.</figcaption>
+</figure>
+<ul>
+<li>The three buttons above the bar fill the whole image: down, to the right, or from the center.</li>
+<li><b class="ui">Mode</b> says how it is applied. <b class="ui">Recolor</b> changes the colors of a drawing and keeps its shape.</li>
+<li>Untick <b class="ui">Dither</b> for pixel art with few colors.</li>
+</ul>
+<h2 id="frames">Spritesheets</h2>
+<p>A spritesheet holds all the frames of a character in one image, on a grid. To turn an image into one, open it in the Texture panel, tick <b class="ui">Animation frames</b> under <b class="ui">Spritesheet</b>, and set the size of a frame.</p>
+<ul>
+<li>Click a frame in the strip to paint it alone.</li>
+<li>The buttons above the strip add, duplicate, delete and move frames.</li>
+<li><b class="ui">Onion skin</b> shows the previous frame faintly under the one you paint.</li>
+</ul>
+<div class="note"><strong>Moving or deleting a frame changes your animations.</strong> They refer to frames by number.</div>
+<h2 id="rename">Rename, move or delete an asset</h2>
+<p>Right-click it.</p>
+<ul>
+<li><b class="ui">Rename or move...</b> also corrects every scene, prefab, animation, rule and script that names it, and shows you the list first. Some script lines <b>may</b> build the name while the game runs: check those yourself.</li>
+<li><b class="ui">Find users...</b> lists what uses it.</li>
+<li><b class="ui">Delete...</b> shows the same list, then puts the file in the recycle bin.</li>
+</ul>
+<p>Renaming is not possible while the game plays or builds, or with unsaved changes in a panel such as Animation or Rules: the menu says why. To undo it, rename the asset back.</p>
+<p>Do not rename assets in the Windows file explorer: nothing would follow.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Images are at most 8192 × 8192 pixels.</li>
+<li>The painter has no layers, no selection and no copy and paste. Use a painting program for detailed work and import the result.</li>
+<li>A whole folder cannot be renamed or deleted from the editor.</li>
+</ul>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playing and exporting - Bulgogi editor manual</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Playing and exporting</h1>
+<p class="lead">Test your game in the editor as often as you like, start it in its own window, then give it to players.</p>
+<h2 id="play">Play in the editor</h2>
+<p>Press <kbd>F5</kbd> or the Play button. The viewport gets an orange frame, and the keyboard goes to the game.</p>
+<figure>
+  <a href="images/play.png"><img src="images/play.png" width="1600" height="917" alt="The game playing in the viewport, framed in orange: the stack of crates is on fire"></a>
+  <figcaption>While the game plays, the inspector shows the live values.</figcaption>
+</figure>
+<div class="scroll wide"><table>
+<tr><th>Button</th><th>Effect</th></tr>
+<tr><td>Play, <kbd>F5</kbd></td><td>Starts the game</td></tr>
+<tr><td>Pause</td><td>Freezes it</td></tr>
+<tr><td>Stop, <kbd>F5</kbd></td><td>Puts the scene back exactly as it was before Play</td></tr>
+</table></div>
+<p>If the game no longer reacts to your keys, click in the viewport: another panel has the keyboard. The wheel and the middle button still move your view.</p>
+<div class="beside"><div>
+<h3>Try values while it plays, and keep the good ones</h3>
+<p>Select an entity in the Explorer and change it in the inspector: the game follows. What you changed has an orange bar in the margin, and is <b>lost when you stop</b>, unless you ask to keep it:</p>
+<ul>
+<li>right-click the name of the value and choose <b class="ui">Keep after Stop</b>;</li>
+<li>or press <b class="ui">Keep all</b>, at the top of the inspector.</li>
+</ul>
+<p>After Stop, these values are in the scene. <kbd>Ctrl+Z</kbd> takes them back, <kbd>Ctrl+S</kbd> saves them.</p>
+</div><figure style="--w: 320px">
+  <a href="images/keep.png"><img src="images/keep.png" width="560" height="723" alt="The inspector during Play, with the menu of a changed value open on Keep after Stop"></a>
+</figure></div>
+<h2 id="camera">See what the player sees</h2>
+<p>The <b class="ui">Game camera</b> button, at the top right of the viewport, shows the view of the game at the shape of its window. Click it again to go back to your own view. To change this view, see <a href="behaviors.html#camera">the camera</a>.</p>
+<figure>
+  <a href="images/game_camera.png"><img src="images/game_camera.png" width="1300" height="1009" alt="The viewport with Game camera on, showing exactly what the window of the game shows"></a>
+</figure>
+<h2 id="physics">See what is solid</h2>
+<p>The <b class="ui">Physics</b> button, beside it, draws the shapes that collide, before or during Play. Use it to find an invisible wall, or a shape larger than its image.</p>
+<figure>
+  <a href="images/physics.png"><img src="images/physics.png" width="1300" height="1009" alt="The viewport with Physics on: a green outline around the ground, pink outlines around the crates and the player"></a>
+  <figcaption>Green: it never moves. Pink: the physics moves it. Orange: a zone, which stops nothing.</figcaption>
+</figure>
+<h2 id="run">Run the real game</h2>
+<p>Press <b class="ui">Run game</b>, or <kbd>Ctrl+F5</kbd>. The game starts in its own window, from its first scene, as a player would see it.</p>
+<p>It reads the <b>saved</b> files. If something is not saved, the editor proposes <b class="ui">Save and run</b>.</p>
+<h2 id="export">Give the game to players</h2>
+<ol>
+<li>In <b class="ui">File > Project settings...</b>, set the name, the icon and the first scene.</li>
+<li>Save everything with <kbd>Ctrl+Shift+S</kbd>: the saved files are exported.</li>
+<li>Choose <b class="ui">File > Export game...</b>, then a name and a folder.</li>
+<li>Press <b class="ui">Export</b>. It takes a few seconds.</li>
+<li>Give <b>the whole folder</b>, zipped for example. It runs on a Windows computer where nothing is installed.</li>
+</ol>
+<p>This is for games made with Luau scripts. A game with C++ is built another way: see <em>Projects</em> in <b class="ui">Help > Documentation</b>.</p>
+<h2 id="scripts">Change scripts</h2>
+<ul>
+<li><b class="ui">Scripts > Open game in VS Code</b> opens the whole project.</li>
+<li>Double-click a script in the Assets panel to open that file.</li>
+</ul>
+<p>Save in VS Code: the editor uses the new version within a second, even while the game plays.</p>
+<h2 id="build">Games with C++: Build</h2>
+<p>Only these games have a <b class="ui">Build</b> button. It compiles their code, as <kbd>Ctrl+B</kbd> does. You can keep working meanwhile: the editor then loads the new code and keeps your scene as it is, unsaved changes included. If it fails, nothing changes, and <b class="ui">Show the error</b> leads to the reason.</p>
+<h2 id="saves">Saved games</h2>
+<p><b class="ui">File > Saved games</b> lists the saved games of your game. The editor and the game share them. Delete them all to test the very first launch.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

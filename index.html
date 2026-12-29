@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulgogi editor manual</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Making games in the Bulgogi editor</h1>
+<p class="lead">Place objects, draw and animate them, say how they react, press Play. This manual covers everything you do with the mouse, from an empty project to a game you can give to someone.</p>
+<figure>
+  <a href="images/overview.png"><img src="images/overview.png" width="1600" height="917" alt="The editor with a forest scene open: list of entities on the left, scene in the middle, properties of the selected player on the right"></a>
+  <figcaption>A scene open in the editor, with the player selected. Click any picture to see it full size.</figcaption>
+</figure>
+<h2 id="where">Where to start</h2>
+<ul>
+<li><a href="first_game.html">Your first game</a>: create a project, change it and play it.</li>
+<li><a href="window.html">The editor window</a>: what each panel is for, and how to arrange them.</li>
+<li><a href="scenes.html">Building a scene</a>: add, move, turn, align, group and save entities.</li>
+<li><a href="components.html">Components</a>: what makes an entity visible, solid, burning or animated.</li>
+<li><a href="behaviors.html">Behaviors without code</a>: a character that jumps, a camera, moving platforms, enemies that keep coming.</li>
+<li><a href="reactions.html">Reactions and rules</a>: when this happens, do that.</li>
+<li><a href="prefabs.html">Prefabs</a>: make an object once and place it many times.</li>
+<li><a href="assets.html">Assets and images</a>: import, paint and cut images.</li>
+<li><a href="animation.html">Animation</a>: animate characters and objects, and choose what plays when.</li>
+<li><a href="playing.html">Playing and exporting</a>: test in the editor, run the real game, give it to players.</li>
+<li><a href="help.html">Shortcuts and problems</a>: every key, and what to do when something goes wrong.</li>
+</ul>
+<h2 id="words">Five words to know</h2>
+<div class="scroll wide"><table>
+<tr><th>Word</th><th>Meaning</th></tr>
+<tr><td>Project</td><td>The folder of one game. Its <code>.bulgogi</code> file is what you open.</td></tr>
+<tr><td>Scene</td><td>A level, a menu, a room: a set of entities saved in one file.</td></tr>
+<tr><td>Entity</td><td>Anything in a scene: a crate, the player, the sky, or an invisible group.</td></tr>
+<tr><td>Component</td><td>A piece of an entity that gives it an ability. <code>sprite</code> draws it, <code>body</code> makes it solid.</td></tr>
+<tr><td>Prefab</td><td>A reusable entity. Change the prefab and every copy changes.</td></tr>
+</table></div>
+<h2 id="scripts">And the scripts?</h2>
+<p>A lot can be made without any: walking and jumping, the camera, platforms, animations, and what happens when things touch, burn or break. What is special to your game, such as its score or how it is won, is written in Luau scripts. This manual shows where they plug into the editor, not how to write them. For that, open <b class="ui">Help > Documentation</b> in the editor and read <em>Games written in Luau</em>. <b class="ui">Help > Script API reference</b> lists everything a script can do.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactions and rules - Bulgogi editor manual</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Reactions and rules</h1>
+<p class="lead">When it lands, make some dust. When fire reaches wood, burn it. You choose words in lists, and the editor makes a sentence of them.</p>
+<h2 id="which">Which one to use</h2>
+<ul>
+<li>A <b>reaction</b> belongs to one entity, or to its prefab: what <em>this door</em> does when it is touched.</li>
+<li>A <b>rule</b> is for everything that has a tag: <em>anything flammable</em> burns when heat reaches it.</li>
+</ul>
+<h2 id="reaction">Make a reaction</h2>
+<div class="beside"><div>
+<ol>
+<li>Select the entity and open <b class="ui">Reactions</b>, at the bottom of the inspector.</li>
+<li>Press <b class="ui">+ New reaction</b>.</li>
+<li><b class="ui">When?</b> Choose what happens to it: it jumps, it lands, it is clicked, it touches something. Type a few letters to search, and <kbd>Enter</kbd> to choose.</li>
+<li><b class="ui">Only if?</b> Add a condition, or press <kbd>Enter</kbd> for none.</li>
+<li><b class="ui">What happens?</b> Create a prefab, play a sound, change a value, start an animation, destroy it...</li>
+</ol>
+<p>The reaction is in the scene once the three steps are done. Until then, the inspector says <em>Not in the scene yet</em>.</p>
+<p>What the entity can tell depends on its components: only a <code>character</code> jumps and lands.</p>
+</div><figure style="--w: 320px">
+  <a href="images/new_reaction.png"><img src="images/new_reaction.png" width="500" height="810" alt="A new reaction at its first step, When: a list of what can happen, from it jumps in the air to it touches something"></a>
+</figure></div>
+<div class="beside"><div>
+<h3>Read it, change it</h3>
+<p>It is then a sentence. <b>Each underlined word is a button</b>: click it to change this word only, or to remove it.</p>
+<ul>
+<li><b class="ui">+</b> adds a condition or an action.</li>
+<li><b class="ui">...</b> has the rest: where it is created, its rotation, how loud the sound is.</li>
+<li><b class="ui">Play and try</b> does the actions at once, to see them.</li>
+<li>The cross deletes the reaction.</li>
+</ul>
+<p>In the picture: when the player lands after a fall, and was falling fast, a cloud of dust appears at its feet. The same when it jumps in the air.</p>
+<p>While the game plays, each reaction says how many times it was done, or which condition stopped it.</p>
+</div><figure style="--w: 360px">
+  <a href="images/reactions.png"><img src="images/reactions.png" width="560" height="548" alt="Two reactions of the player, written as sentences: when it lands after a fall, only if how fast it was falling is above 200, create dust 44 below it"></a>
+</figure></div>
+<p>A faster way: drop a prefab or a sound from the Assets panel onto the <b class="ui">Reactions</b> section. The editor then only asks when.</p>
+<p>On a copy of a prefab, reactions go to the prefab, as everything else, unless you press <a href="prefabs.html#one"><b class="ui">Only here</b></a> first.</p>
+<h2 id="rules">Make a rule</h2>
+<p>Double-click a <code>.rules</code> file in the Assets panel, or make one with <b class="ui">New... > New rules...</b>.</p>
+<figure>
+  <a href="images/rules.png"><img src="images/rules.png" width="1400" height="721" alt="The Rules panel: the rule ignite says that anything flammable, not burning and not wet, starts burning when heat reaches it"></a>
+  <figcaption>Anything flammable, not burning and not wet: when heat reaches it, add the tag burning.</figcaption>
+</figure>
+<ol>
+<li>Press <b class="ui">+ Rule</b> and choose what it waits for.</li>
+<li><b class="ui">+ only if</b> adds a condition. A tag, such as <em>flammable</em>, says what the rule is about.</li>
+<li>Add what happens.</li>
+<li>Press <kbd>Ctrl+S</kbd>. A game that is playing takes it at once.</li>
+</ol>
+<p>Then give the tag to your entities, in the <a href="components.html#tags">inspector</a>. Rules never name an object: a new crate that is <code>flammable</code> burns like the others, without anything to add.</p>
+<h2 id="events">When nothing happens: the Events panel</h2>
+<p>It lists what can happen in the game, who sends it and who listens. In gold: what something waits for and nothing sends, often because of a typing mistake.</p>
+<figure>
+  <a href="images/events.png"><img src="images/events.png" width="1400" height="721" alt="The Events panel: the events of the engine, of the character, of the animation and of the rules, with who sends them and who listens"></a>
+</figure>
+<p><b class="ui">Tools > Check the project</b> looks for the same kind of mistakes everywhere: a tag that nothing gives, a sound that nothing uses. A line there is something to look at, not always a mistake.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

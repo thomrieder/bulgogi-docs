@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behaviors without code - Bulgogi editor manual</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Behaviors without code</h1>
+<p class="lead">Some components move things by themselves. Add one, set its values, press Play.</p>
+<h2 id="character">A character that walks and jumps</h2>
+<ol>
+<li>Give the entity a <code>body</code>, with the <code>capsule</code> shape. If the drawing is wider than the character, lower <code>size_in_image</code> until the aqua outline fits it.</li>
+<li>Press <b class="ui">Add component</b> and choose <code>character</code>.</li>
+<li>In <code>move</code>, <code>jump</code> and <code>run</code>, choose the <a href="#input">actions</a> that control it.</li>
+<li>Press <kbd>F5</kbd> and try it.</li>
+</ol>
+<div class="scroll wide"><table>
+<tr><th>To get</th><th>Change</th></tr>
+<tr><td>A higher jump</td><td><code>jump_height</code></td></tr>
+<tr><td>A nervous or a heavy jump</td><td><code>jump_time</code>: the seconds up to the top</td></tr>
+<tr><td>Short jumps with a short press</td><td><code>short_jump</code>, under 100 %</td></tr>
+<tr><td>A double jump, or none</td><td><code>jumps</code></td></tr>
+<tr><td>Ice</td><td>A low <code>deceleration</code></td></tr>
+<tr><td>Jumps that forgive</td><td><code>ground_grace</code> (just after a ledge) and <code>jump_buffer</code> (just before landing)</td></tr>
+<tr><td>Steeper hills</td><td><code>max_slope</code></td></tr>
+</table></div>
+<div class="note"><strong>The player of a new game has no <code>character</code>.</strong> The script <code>main.luau</code> moves it, as an example. Do not use both on the same entity.</div>
+<h2 id="input">Choose the keys: the Input panel</h2>
+<p>An action is something the player can do: <code>jump</code> can be a key, a gamepad button, or both. Open <b class="ui">View > Input</b>.</p>
+<figure>
+  <a href="images/input.png"><img src="images/input.png" width="1400" height="721" alt="The Input panel: the actions move, jump and run, each with its keys and gamepad buttons"></a>
+</figure>
+<ul>
+<li><b class="ui">+</b> next to an action waits for a key, a button or a stick: press it, and it is added.</li>
+<li>While the game plays, the panel shows the value of each action: a quick way to test a gamepad.</li>
+<li><kbd>Ctrl+S</kbd> saves. Until then, the game does not have your changes.</li>
+</ul>
+<h2 id="camera">A camera that follows the player</h2>
+<p>Add the component <code>camera</code> to the player. The view follows it.</p>
+<figure>
+  <a href="images/camera.png"><img src="images/camera.png" width="1500" height="816" alt="The player selected, with a grey frame around what the game shows and an orange dashed line at the bottom edge of the level"></a>
+  <figcaption>Grey frame: what the window of the game shows. Orange dashes: the edges of the level.</figcaption>
+</figure>
+<ul>
+<li>Drag the <b>grey frame</b> to show more or less of the world.</li>
+<li>Drag the <b>orange dashes</b> to the edges of the level: the view never goes beyond. If there are none, first type rough values in <code>bounds_min</code> and <code>bounds_max</code>.</li>
+<li><code>smoothing</code> makes the view follow gently. 0.15 is a good start.</li>
+<li><code>offset</code> looks a little higher or further: <code>0 60</code>.</li>
+</ul>
+<h2 id="mover">A platform that moves</h2>
+<p>Add a <code>mover</code> to an entity that has a <code>body</code>. Its way is the orange line.</p>
+<figure>
+  <a href="images/mover.png"><img src="images/mover.png" width="1300" height="1009" alt="A platform selected, with its way drawn as an orange line that goes up and then to the right"></a>
+  <figcaption>This platform goes up, then to the right, and comes back.</figcaption>
+</figure>
+<div class="scroll wide"><table>
+<tr><th>To</th><th>Do this</th></tr>
+<tr><td>Move a point</td><td>Drag it</td></tr>
+<tr><td>Add a point</td><td>Press on the line, and place it before you release</td></tr>
+<tr><td>Delete a point</td><td><kbd>Alt</kbd> + click it</td></tr>
+<tr><td>Move the platform and its way</td><td>Drag the platform</td></tr>
+</table></div>
+<p><code>speed</code> is its speed and <code>wait</code> how long it stops at each point. <code>mode</code> says if it comes back the same way, goes around, or stops at the end. It carries what stands on it.</p>
+<h2 id="spawner">Things that keep coming</h2>
+<p>For enemies, falling stones or drops of water, make a <a href="prefabs.html">prefab</a> of one of them. Then add a <code>spawner</code> to an entity placed where they must appear.</p>
+<ul>
+<li><code>asset</code>: the prefab.</li>
+<li><code>interval</code>: the seconds between two of them. <code>spread</code> makes it irregular.</li>
+<li><code>max</code>: how many can be there at the same time.</li>
+</ul>
+<p>To make each one disappear after a while, add a <code>lifetime</code> to the prefab and set its <code>seconds</code>.</p>
+<h2 id="random">Copies that do not all look the same</h2>
+<p>In the section <b class="ui">At random</b> of the inspector, press <b class="ui">+ Draw a field at random...</b>, choose a field such as <code>transform.size</code>, and give the lowest and the highest value. Do it on a prefab: each copy draws its own when it appears in the game.</p>
+<h2 id="text">Words</h2>
+<p>Add a <code>text</code> to an entity and write in <code>value</code>. <code>anchor</code> says where it is:</p>
+<ul>
+<li><code>none</code>: in the world, where the entity is. For a sign, or a name above a character.</li>
+<li>anything else: on the screen, against this side or this corner, whatever the camera does. For a title or a score. The position of the entity is then its margin.</li>
+</ul>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

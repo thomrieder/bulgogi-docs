@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefabs - Bulgogi editor manual</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Prefabs</h1>
+<p class="lead">Make a crate once, place it a hundred times. Change one, and they all change.</p>
+<h2 id="make">Make a prefab</h2>
+<ol>
+<li>Select an entity. Its children will be part of the prefab.</li>
+<li>Right-click it in the Explorer and choose <b class="ui">Create prefab...</b>.</li>
+<li>Give it a name.</li>
+</ol>
+<p>The prefab appears in <code>prefabs</code> in the Assets panel, and the entity becomes its first copy, called an <b>instance</b>. Instances have a gold cube in the Explorer.</p>
+<h2 id="place">Place it</h2>
+<p>Drag the prefab from the Assets panel into the viewport, as many times as you like. To place a lot of them, <a href="scenes.html#copy">paint with it</a>.</p>
+<h2 id="all">Change every copy</h2>
+<p>Change any instance: its values, its components, its children. Every other instance follows at once. <kbd>Ctrl+S</kbd> saves the prefab with the scene.</p>
+<p>The inspector always says who changes: <em>Changes 7 instances here, and the other scenes</em>.</p>
+<p>The position and the rotation of an instance are always its own. So is its size, when you drag its outline. A note then proposes <b class="ui">Give it to the prefab</b>, for all of them.</p>
+<h3>Open it alone</h3>
+<p><b>Double-click the prefab</b> in the Assets panel, or press <b class="ui">Open</b> in the inspector. You see the prefab and nothing else, and edit it like a scene. The arrow above the viewport goes back to your scene.</p>
+<h2 id="one">Change only one copy</h2>
+<ul>
+<li><b>One value:</b> right-click its name in the inspector, choose <b class="ui">Only here</b>, then change it.</li>
+<li><b>Several things:</b> press <b class="ui">Only here</b> at the top of the inspector <b>before</b> you change them. Press it again when you are done.</li>
+</ul>
+<figure>
+  <a href="images/only_here.png"><img src="images/only_here.png" width="1300" height="962" alt="A tilted, larger and half transparent crate. In the inspector, Only here is framed in orange and the text says Changes only this instance"></a>
+  <figcaption>Only this crate is tilted, larger and half transparent. Its values are in gold: they no longer follow the prefab.</figcaption>
+</figure>
+<h2 id="undo">Go back, or share the change</h2>
+<div class="scroll wide"><table>
+<tr><th>You want</th><th>One value: right-click its name</th><th>Everything: buttons at the top</th></tr>
+<tr><td>The instance follows the prefab again</td><td>Take the prefab's value</td><td>Revert</td></tr>
+<tr><td>Every instance gets what this one has</td><td>Give it to the prefab</td><td>Give</td></tr>
+<tr><td>No more link with the prefab</td><td></td><td>Unpack</td></tr>
+</table></div>
+<h2 id="children">Children of a prefab</h2>
+<ul>
+<li>Drag an entity onto an instance: every instance gets it.</li>
+<li>Delete a child of an instance: it goes from every instance.</li>
+<li>Drag a child <b>out</b> of an instance: it becomes a separate entity, and the other instances keep theirs.</li>
+</ul>
+<p>With <b class="ui">Only here</b>, these changes stay on this instance. A child that only this instance has shows <b class="ui">Add it to the prefab</b>.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

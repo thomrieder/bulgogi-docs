@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation - Bulgogi editor manual</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Animation</h1>
+<p class="lead">Animate a character image by image, or make anything move, turn and change color. Then choose when each animation plays.</p>
+<figure>
+  <a href="images/animation.png"><img src="images/animation.png" width="1500" height="1399" alt="The Animation panel under the viewport: list of animations on the left, timeline on the right, and below it the preview, the settings and the images"></a>
+  <figcaption>The animation <code>run</code> of the character. Drag the border above the panel to give it more room, as here.</figcaption>
+</figure>
+<p>One animation file (<code>.anim</code>) holds all the animations of a character: standing, running, jumping. Double-click it in the Assets panel to open it.</p>
+<div class="scroll wide"><table>
+<tr><th>Where</th><th>What</th></tr>
+<tr><td>Left</td><td>The list of the animations</td></tr>
+<tr><td>Top</td><td>The timeline of the selected one</td></tr>
+<tr><td>Below the timeline</td><td>Its preview, its speed and when it plays, then the images you can add</td></tr>
+</table></div>
+<h2 id="character">Animate a character</h2>
+<ol>
+<li>Right-click its spritesheet in the Assets panel and choose <b class="ui">New animation of its frames</b>.</li>
+<li>Click images to add them, in order. Drag them on the timeline to change the order, and drag the right edge of one to make it last longer.</li>
+<li>Set the speed with <b class="ui">Images / s</b>.</li>
+<li>In <b class="ui">At its end</b>, choose whether it repeats (running), stays on its last image (falling), lets the others play (a landing) or destroys the entity (an explosion).</li>
+<li>Press <kbd>Ctrl+S</kbd> and choose a name.</li>
+<li>Press <b class="ui">Add to the scene</b>, or select an entity and press <b class="ui">Use on the selection</b>.</li>
+</ol>
+<p>To add another animation to the same file, press <b class="ui">+</b> above the list, name it, and say if it plays once or repeats.</p>
+<h2 id="when">Choose when each one plays</h2>
+<p><b>The first animation of the list that can play does.</b> Put what must win at the top: hurt, then jumping, then running. The last line, without a condition, plays the rest of the time.</p>
+<p>In the picture above:</p>
+<ul>
+<li><code>jump</code> plays when the character is in the air and going up;</li>
+<li><code>fall</code> plays when it is in the air otherwise;</li>
+<li><code>run</code> plays when its speed is above 10;</li>
+<li><code>idle</code> plays when nothing else does.</li>
+</ul>
+<p>To add a condition, select an animation and press <b class="ui">+ when</b> under <b class="ui">Plays when</b>. Choose:</p>
+<ul>
+<li><b>a value of the entity</b>, such as the <code>speed</code> of its <code>character</code>: no script is needed;</li>
+<li><b>an event</b>, such as a second jump or the beat of the music: the animation plays when it comes;</li>
+<li><b class="ui">New parameter...</b> for what only a script knows. The window shows the line that the script needs.</li>
+</ul>
+<h3>Try it without playing</h3>
+<p>Press <b class="ui">Try it</b> and change the values. The character reacts in the viewport as it would in the game.</p>
+<figure>
+  <a href="images/try_it.png"><img src="images/try_it.png" width="1500" height="772" alt="Try it: a bar shows that idle plays below a speed of 10 and run above it"></a>
+  <figcaption>The bar shows which animation plays at each speed. Drag the white mark to try a value, or a border to change the limit.</figcaption>
+</figure>
+<h3>Lines in gold</h3>
+<p>Gold in the list is a warning: <em>nothing plays it</em> means that you will never see this animation in the game, and <em>always</em> that it hides every line below it.</p>
+<h3>One after the other</h3>
+<p>When the order matters more than the values, as in the three hits of an attack, open the <b class="ui">Transitions</b> tab. Each animation is a box: drag the edge of a box to another one to make an arrow, and say when it is taken. Most characters do not need it.</p>
+<h2 id="anything">Animate anything else</h2>
+<p>A door that opens, a lamp that sways, a light that flickers: any value of the inspector can be animated.</p>
+<ol>
+<li>Select your entity, and choose <b class="ui">New... > New animation</b> in the Assets panel.</li>
+<li>Press <b class="ui">Add track</b> and choose the value, for example <code>transform</code> then <code>rotation</code>. To animate a child, choose it first.</li>
+<li>Double-click the line of the track to add a key, a diamond, at that moment.</li>
+<li>Click the key and set its value below the timeline. Add others: the engine fills in the movement between them.</li>
+<li>Choose the <b>curve</b> of a key to make the movement start or end gently.</li>
+<li>Save, then press <b class="ui">Use on the selection</b>.</li>
+</ol>
+<figure>
+  <a href="images/timeline.png"><img src="images/timeline.png" width="1400" height="412" alt="The timeline of a swaying lamp, with a rotation track and a track for the color of its light"></a>
+  <figcaption>A lamp that sways: one track turns it, the other changes the color of its light.</figcaption>
+</figure>
+<div class="scroll wide"><table>
+<tr><th>In the timeline</th><th>Effect</th></tr>
+<tr><td><kbd>Space</kbd></td><td>Play or pause</td></tr>
+<tr><td>Drag the ruler</td><td>Look at one moment</td></tr>
+<tr><td><kbd>K</kbd></td><td>Add a key at the current time, on the selected track</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Remove the selected key or image</td></tr>
+<tr><td><kbd>Ctrl</kbd> + wheel</td><td>Zoom</td></tr>
+<tr><td>Right-click the name of a track</td><td>Remove the track</td></tr>
+</table></div>
+<div class="note"><strong>The physics moves entities that have a <code>body</code>.</strong> Tracks on their own position and rotation are ignored. Animate a child instead.</div>
+<h2 id="events">Events: a sound on each step</h2>
+<ol>
+<li>Double-click the <b class="ui">events</b> line at the moment when the foot touches the ground, and name the event, for example <code>footstep</code>.</li>
+<li>Save the animation.</li>
+<li>Give the character a <a href="reactions.html#reaction">reaction</a>: <em>when its animation reaches footstep, play a sound</em>.</li>
+</ol>
+<h2 id="eye">The eye button</h2>
+<p>It shows the animation in the viewport while you edit, on the entity named next to it. Nothing in your scene is changed. If it says <em>no entity of this scene plays it</em>, give the animation to an entity with <b class="ui">Use on the selection</b>.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

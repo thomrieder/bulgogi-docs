@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a scene - Bulgogi editor manual</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Building a scene</h1>
+<p class="lead">Add entities, put them in place, group them, and save.</p>
+<h2 id="add">Add an entity</h2>
+<ul>
+<li><b>From an image, an animation or a prefab:</b> drag it from the Assets panel into the viewport. An image becomes a sprite of its size.</li>
+<li><b>From the menu:</b> <b class="ui">Edit > New entity</b> creates the default entity of your game, and <b class="ui">Edit > New from prefab</b> lists your prefabs.</li>
+</ul>
+<figure>
+  <a href="images/drag_prefab.png"><img src="images/drag_prefab.png" width="1400" height="859" alt="A prefab being dragged from the Assets panel into the viewport, which is outlined"></a>
+  <figcaption>Dragging a prefab: the viewport is outlined when you can drop it.</figcaption>
+</figure>
+<h2 id="select">Select</h2>
+<div class="scroll wide"><table>
+<tr><th>To select</th><th>Do this</th></tr>
+<tr><td>An entity</td><td>Click it. You get the one drawn in front, whole.</td></tr>
+<tr><td>What is hidden behind</td><td><kbd>Alt</kbd> + click, again for the next one. Or click its name in the Explorer.</td></tr>
+<tr><td>A part of an object</td><td>Double-click it: an arm, a hat. <kbd>Escape</kbd> goes back to the whole object.</td></tr>
+<tr><td>Several entities</td><td><kbd>Ctrl</kbd> + click them, or draw a rectangle from an empty place. In the Explorer, <kbd>Shift</kbd> + click takes all those between two names.</td></tr>
+</table></div>
+<figure>
+  <a href="images/several.png"><img src="images/several.png" width="1500" height="688" alt="Six crates selected with a rectangle. The inspector says 6 entities, and their position is empty because it differs"></a>
+  <figcaption>Six crates selected. An empty field, here <code>position</code>, means that their values differ: type one and they all take it.</figcaption>
+</figure>
+<h2 id="place">Move, resize, turn</h2>
+<figure>
+  <a href="images/resize.png"><img src="images/resize.png" width="1200" height="514" alt="A crate with an orange outline, a square on each corner and one above it. A note says that only this instance has this size"></a>
+  <figcaption>Drag inside the outline to move, a side or a corner to resize, the square above to turn.</figcaption>
+</figure>
+<div class="scroll wide"><table>
+<tr><th>To</th><th>Do this</th></tr>
+<tr><td>Move</td><td>Drag. Hold <kbd>Shift</kbd> to stay on a line. The arrow keys move by one unit, with <kbd>Shift</kbd> by one step of the grid.</td></tr>
+<tr><td>Resize</td><td>Drag a side or a corner. <kbd>Shift</kbd> keeps the proportions, <kbd>Alt</kbd> resizes around the center.</td></tr>
+<tr><td>Turn</td><td>Drag the square above the outline. <kbd>Shift</kbd> turns by steps of 15 degrees.</td></tr>
+<tr><td>Stay on a grid</td><td>Press the magnet button and set the step beside it. Hold <kbd>Ctrl</kbd> to do the opposite for a moment.</td></tr>
+<tr><td>Put on the ground</td><td><kbd>End</kbd> lowers the selection to the ground below it. With the <b class="ui">Along the slope</b> button on, it is tilted like the ground too.</td></tr>
+<tr><td>Line up</td><td><b class="ui">Edit > Align</b> lines up the selection with the last entity you clicked. In the same menu, <b class="ui">Distribute horizontally</b> and <b class="ui">vertically</b> space them evenly.</td></tr>
+</table></div>
+<h2 id="copy">Copy</h2>
+<div class="scroll wide"><table>
+<tr><th>Key</th><th>Effect</th></tr>
+<tr><td><kbd>Alt</kbd> + drag</td><td>Drag a copy, and leave the original</td></tr>
+<tr><td><kbd>Ctrl+D</kbd></td><td>Duplicate in place</td></tr>
+<tr><td><kbd>Ctrl+C</kbd> <kbd>Ctrl+X</kbd> <kbd>Ctrl+V</kbd></td><td>Copy, cut, and paste at the mouse, also in another scene</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Delete, with its children</td></tr>
+</table></div>
+<h3>Paint grass, stones, trees</h3>
+<p>Right-click a prefab in the Assets panel and choose <b class="ui">Paint with it</b>, then draw in the viewport. Above the scene, choose the spacing, two sizes between which each copy gets its own, and if they are put on the ground. <kbd>Escape</kbd> goes back to selecting.</p>
+<h2 id="group">Put the scene in order</h2>
+<div class="beside"><div>
+<p>The <b>Explorer</b> lists the entities. The icon says what each one is: a gold cube for a copy of a <a href="prefabs.html">prefab</a>, a gold circle for a part of one, a grey circle for an entity of its own. The field at the top filters the list. Double-click a name to center the view on it.</p>
+<h3>Folders</h3>
+<p>A folder only tidies the list: nothing changes in the game. Press the button with a folder and a <b>+</b>, name it, then drag entities onto it, or right-click them and choose <b class="ui">Move to folder</b>.</p>
+<h3>Children</h3>
+<p>The children of an entity move, turn and are deleted with it. Use them for a character made of several parts.</p>
+<ul>
+<li>Drag an entity <b>onto</b> another to make it a child.</li>
+<li>Drag it <b>between</b> two others to put it there. An orange line shows where.</li>
+<li>Right-click it and choose <b class="ui">Unparent</b> to take it out.</li>
+</ul>
+</div><figure style="--w: 300px">
+  <a href="images/explorer.png"><img src="images/explorer.png" width="420" height="676" alt="The Explorer panel with four folders, and the menu of an entity open: Create prefab, Move to folder, Unparent, Duplicate, Cut, Copy, Delete"></a>
+</figure></div>
+<h3>Hide and lock</h3>
+<p>Rest the mouse on a row to see its eye and its padlock. The eye hides the entity in the editor. The padlock keeps the mouse from taking it in the viewport, which is handy for a background. The game still shows everything.</p>
+<div class="note"><strong>The order of the list is not the drawing order.</strong> What is drawn in front is decided by <code>layer</code>, under <code>sprite</code>: a higher number is in front.</div>
+<h2 id="undo">Undo</h2>
+<p><kbd>Ctrl+Z</kbd> undoes and <kbd>Ctrl+Y</kbd> redoes. The <b class="ui">History</b> panel lists every change: click one to go back to it. Greyed changes can still be redone.</p>
+<figure>
+  <a href="images/history.png"><img src="images/history.png" width="900" height="150" alt="The History panel listing: scene loaded, New crate, Resize"></a>
+</figure>
+<p>Opening a scene clears this list.</p>
+<h2 id="save">Save and open scenes</h2>
+<ul>
+<li><kbd>Ctrl+S</kbd> saves what you are working on: the scene and the prefabs you changed, or the image or animation if you are in its panel.</li>
+<li><kbd>Ctrl+Shift+S</kbd> saves everything.</li>
+<li>To open another scene, double-click it in the Assets panel, or use <b class="ui">File > Open scene...</b>.</li>
+</ul>
+<h3>Create a second scene</h3>
+<ol>
+<li>Choose <b class="ui">File > New scene...</b> and type a name that no scene has yet.</li>
+<li>The new scene starts with the default scene of the game, which may be empty. Change it.</li>
+<li>Press <kbd>Ctrl+S</kbd>. This creates the file: until then, the scene is not in the Assets panel.</li>
+</ol>
+<h3>Unsaved changes</h3>
+<p>When you close the editor, or open another scene or project, a window lists what is not saved, with a checkbox for each.</p>
+<ul>
+<li><b class="ui">Save</b> saves what is checked, then continues. <b>What is not checked is lost.</b></li>
+<li><b class="ui">Don't save</b> continues without saving anything.</li>
+<li><b class="ui">Cancel</b> goes back to your work. Nothing changes.</li>
+</ul>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

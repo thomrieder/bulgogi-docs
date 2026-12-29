@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first game - Bulgogi editor manual</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Your first game</h1>
+<p class="lead">Create a game, change its scene and play it, without writing any code.</p>
+<h2 id="create">Create the project</h2>
+<ol>
+<li>Choose <b class="ui">File > New game...</b>.</li>
+<li>Type a <b>name</b>, and choose with <b class="ui">Browse...</b> where its folder goes.</li>
+<li>Keep <b class="ui">Luau scripts (no C++)</b>.</li>
+<li>Press <b class="ui">Create</b>.</li>
+</ol>
+<figure>
+  <a href="images/new_game.png"><img src="images/new_game.png" width="1000" height="410" alt="The New game window with a name, a location and the choice between Luau scripts and C++"></a>
+  <figcaption>The game gets its own folder in the location you choose: <code>C:/Games/moon_cave</code> here.</figcaption>
+</figure>
+<p>The editor creates the files and opens the game at once. You get a small working game: the ground, a few boxes, and a player that runs and jumps.</p>
+<h2 id="play">Play it</h2>
+<ol>
+<li>Press <kbd>F5</kbd>, or the orange triangle at the top of the window.</li>
+<li>Walk with the arrow keys or <kbd>A</kbd> and <kbd>D</kbd>, run with <kbd>Shift</kbd>, jump with <kbd>Space</kbd>. A gamepad works too. A click drops a box.</li>
+<li>Press <kbd>F5</kbd> again to stop. The scene is back exactly as it was.</li>
+</ol>
+<h2 id="change">Change the scene</h2>
+<ol>
+<li>In the <b class="ui">Assets</b> panel, open <code>prefabs</code> and drag <code>box.prefab</code> into the viewport. A box appears under the mouse.</li>
+<li>Drag the box to move it. Drag its orange outline to resize it, or the small square above it to turn it.</li>
+<li>Change its color: in the <b class="ui">Inspector</b>, click the color square of <code>tint</code>.</li>
+<li>Press <kbd>Ctrl+S</kbd> to save, then <kbd>F5</kbd> to play with your changes.</li>
+</ol>
+<div class="note"><strong>All the boxes changed color?</strong> They are copies of one prefab, and a change goes to all of them. Undo with <kbd>Ctrl+Z</kbd>, right-click the word <code>tint</code>, choose <b class="ui">Only here</b>, and change the color again. <a href="prefabs.html#one">More about prefabs</a>.</div>
+<h2 id="character">Give the player a picture</h2>
+<ol>
+<li>Drop an image from the Windows file explorer onto the editor, and confirm the import.</li>
+<li>Select the player in the viewport.</li>
+<li>Drag the image from the Assets panel onto <code>texture</code>, under <code>sprite</code> in the inspector.</li>
+<li>If the picture looks tinted, set <code>tint</code> to white. Drag the outline until its proportions look right.</li>
+</ol>
+<p>Next: <a href="assets.html">import and paint images</a>, or make the player move with an <a href="animation.html">animation</a>.</p>
+<h2 id="open">Open it again later</h2>
+<p>The editor opens your last project when it starts, on the scene where you left it. For another one, use <b class="ui">File > Recent projects</b>, or <b class="ui">File > Open project...</b> and choose its <code>.bulgogi</code> file.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>
